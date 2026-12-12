@@ -1,0 +1,207 @@
+{
+  "categories": [
+    {
+      "id": "elektronik",
+      "name": "Elektronik"
+    },
+    {
+      "id": "giyim",
+      "name": "Giyim"
+    },
+    {
+      "id": "kitap",
+      "name": "Kitap"
+    },
+    {
+      "id": "kozmetik",
+      "name": "Kozmetik"
+    },
+    {
+      "id": "ev-yasam",
+      "name": "Ev ve Yaşam"
+    }
+  ],
+  "products": [
+    {
+      "id": "bluetooth-kulaklik",
+      "name": "Bluetooth Kulaklık",
+      "categoryId": "elektronik",
+      "categoryName": "Elektronik",
+      "priceKurus": 124990,
+      "stock": 12,
+      "description": "Müzik, podcast ve çalışma molaları için sade bir kulak üstü tasarım. Yumuşak kulak pedleri ve ayarlanabilir baş bandı, rahat bir oturuş sağlar.",
+      "imageAsset": "assets/images/headphones.webp",
+      "featured": true,
+      "specifications": {
+        "Bağlantı": "Bluetooth",
+        "Tasarım": "Kulak üstü",
+        "Renk": "Koyu zeytin"
+      }
+    },
+    {
+      "id": "kablosuz-mouse",
+      "name": "Kablosuz Mouse",
+      "categoryId": "elektronik",
+      "categoryName": "Elektronik",
+      "priceKurus": 69990,
+      "stock": 45,
+      "description": "Yuvarlak hatlı, kompakt bir kablosuz fare. Sade gövdesi küçük çalışma alanlarına ve günlük kullanıma uygun.",
+      "imageAsset": "assets/images/mouse.webp",
+      "featured": false,
+      "specifications": {
+        "Bağlantı": "Kablosuz",
+        "Renk": "Kırık beyaz"
+      }
+    },
+    {
+      "id": "mekanik-klavye",
+      "name": "Mekanik Klavye",
+      "categoryId": "elektronik",
+      "categoryName": "Elektronik",
+      "priceKurus": 189990,
+      "stock": 8,
+      "description": "Mekanik tuşlara ve kompakt bir düzene sahip klavye. Açık renk tuşlar arasındaki toprak tonları masaya sıcak bir görünüm katar.",
+      "imageAsset": "assets/images/keyboard.webp",
+      "featured": false,
+      "specifications": {
+        "Tuş tipi": "Mekanik",
+        "Düzen": "Kompakt"
+      }
+    },
+    {
+      "id": "basic-tisort",
+      "name": "Basic Tişört",
+      "categoryId": "giyim",
+      "categoryName": "Giyim",
+      "priceKurus": 34990,
+      "stock": 65,
+      "description": "Bisiklet yakalı, düz kesimli ve doğal tonlu bir tişört. Tek başına ya da katmanlı kombinlerde giyilebilir.",
+      "imageAsset": "assets/images/shirt.webp",
+      "featured": true,
+      "specifications": {
+        "Yaka": "Bisiklet yaka",
+        "Renk": "Ekru"
+      }
+    },
+    {
+      "id": "kapusonlu-sweatshirt",
+      "name": "Kapüşonlu Sweatshirt",
+      "categoryId": "giyim",
+      "categoryName": "Giyim",
+      "priceKurus": 84990,
+      "stock": 16,
+      "description": "Ayarlanabilir kapüşonu ve ön cebiyle rahat kesimli bir sweatshirt. Yosun yeşili tonu günlük kombinlere uyum sağlar.",
+      "imageAsset": "assets/images/hoodie.webp",
+      "featured": false,
+      "specifications": {
+        "Kesim": "Rahat",
+        "Renk": "Yosun yeşili"
+      }
+    },
+    {
+      "id": "algoritma-tasarimi",
+      "name": "Algoritma Tasarımı",
+      "categoryId": "kitap",
+      "categoryName": "Kitap",
+      "priceKurus": 54990,
+      "stock": 20,
+      "description": "Algoritmik düşünmeye giriş yapan kurgusal bir çalışma kitabı. Arama, sıralama ve problemleri küçük parçalara bölme konularını örneklerle ele alır.",
+      "imageAsset": "assets/images/algorithms.webp",
+      "featured": true,
+      "specifications": {
+        "Konu": "Bilgisayar bilimi",
+        "Dil": "Türkçe"
+      }
+    },
+    {
+      "id": "sql-ile-veri-analizi",
+      "name": "SQL ile Veri Analizi",
+      "categoryId": "kitap",
+      "categoryName": "Kitap",
+      "priceKurus": 42990,
+      "stock": 18,
+      "description": "SQL sorgularıyla veri üzerinde çalışmayı anlatan kurgusal bir rehber. Filtreleme, gruplama ve tablo birleştirme bölümleri içerir.",
+      "imageAsset": "assets/images/sql.webp",
+      "featured": false,
+      "specifications": {
+        "Konu": "Veri analizi",
+        "Dil": "Türkçe"
+      }
+    },
+    {
+      "id": "yuz-temizleme-jeli",
+      "name": "Yüz Temizleme Jeli",
+      "categoryId": "kozmetik",
+      "categoryName": "Kozmetik",
+      "priceKurus": 27990,
+      "stock": 32,
+      "description": "Pompalı şişede sunulan jel formunda bir yüz temizleyici konsepti. Şişenin sade tasarımı banyo rafında az yer kaplar.",
+      "imageAsset": "assets/images/cleanser.webp",
+      "featured": false,
+      "specifications": {
+        "Form": "Jel",
+        "Ambalaj": "Pompalı şişe"
+      }
+    },
+    {
+      "id": "gunes-kremi",
+      "name": "Güneş Kremi",
+      "categoryId": "kozmetik",
+      "categoryName": "Kozmetik",
+      "priceKurus": 49990,
+      "stock": 0,
+      "description": "Çantada taşımaya uygun, sıkılabilir tüp ambalajlı bir güneş kremi konsepti. Görsel, kurgusal ürünün ambalaj tasarımını gösterir.",
+      "imageAsset": "assets/images/sunscreen.webp",
+      "featured": false,
+      "specifications": {
+        "Form": "Krem",
+        "Ambalaj": "Tüp"
+      }
+    },
+    {
+      "id": "led-masa-lambasi",
+      "name": "LED Masa Lambası",
+      "categoryId": "ev-yasam",
+      "categoryName": "Ev ve Yaşam",
+      "priceKurus": 74990,
+      "stock": 7,
+      "description": "Okuma köşesi veya çalışma masası için mat zeytin yeşili bir lamba. Hareketli başlığı ışığı masanın istediğin bölümüne yöneltmeni sağlar.",
+      "imageAsset": "assets/images/lamp.webp",
+      "featured": true,
+      "specifications": {
+        "Işık tipi": "LED",
+        "Renk": "Zeytin yeşili"
+      }
+    },
+    {
+      "id": "termos",
+      "name": "Termos",
+      "categoryId": "ev-yasam",
+      "categoryName": "Ev ve Yaşam",
+      "priceKurus": 59990,
+      "stock": 19,
+      "description": "Günlük içecekler için mat yeşil, vidalı kapaklı bir termos. İnce gövdesi çantaya ve masa üstüne kolayca yerleşir.",
+      "imageAsset": "assets/images/thermos.webp",
+      "featured": false,
+      "specifications": {
+        "Kapak": "Vidalı",
+        "Renk": "Yosun yeşili"
+      }
+    },
+    {
+      "id": "organizer-seti",
+      "name": "Organizer Seti",
+      "categoryId": "ev-yasam",
+      "categoryName": "Ev ve Yaşam",
+      "priceKurus": 32990,
+      "stock": 55,
+      "description": "Küçük eşyaları düzenlemek için üç parçalı kumaş kutu seti. Kutular boşken iç içe yerleştirilebilir.",
+      "imageAsset": "assets/images/organizer.webp",
+      "featured": false,
+      "specifications": {
+        "Parça sayısı": "3",
+        "Renk": "Kum beji"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Generate pinned Flutter platform baseline
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+      - name: Prepare project baseline
+        run: |
+          flutter --version
+          flutter create --no-pub --no-overwrite --platforms=android,ios --org com.emreedonmez --project-name novastore_mobile --android-language java --ios-language swift .
+          flutter pub get
+          dart format lib test integration_test
+          mkdir -p "$RUNNER_TEMP/baseline"
+          tar -czf "$RUNNER_TEMP/baseline/flutter-baseline.tar.gz" android ios .metadata lib test integration_test pubspec.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-baseline
+          path: ${{ runner.temp }}/baseline/flutter-baseline.tar.gz
+          if-no-files-found: error
+      - run: flutter analyze
+      - run: flutter test --coverage

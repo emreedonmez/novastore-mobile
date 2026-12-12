@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p android-evidence
+serial=$(adb -e get-serialno)
+log() {
+  adb -s "$serial" logcat -d -s flutter AndroidRuntime >android-evidence/android-logcat.log || true
+}
+trap log EXIT
+
+adb -s "$serial" logcat -c
+adb -s "$serial" shell cmd connectivity airplane-mode enable
+adb -s "$serial" shell svc wifi disable
+adb -s "$serial" shell svc data disable
+[[ $(adb -s "$serial" shell settings get global airplane_mode_on | tr -d '\r') == 1 ]]
+flutter test integration_test -d "$serial" --reporter expanded 2>&1 | tee android-evidence/integration-test.log
