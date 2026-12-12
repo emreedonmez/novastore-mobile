@@ -116,15 +116,15 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(
-      product.imageAsset,
-      width: double.infinity,
-      height: double.infinity,
-      fit: BoxFit.cover,
-      excludeFromSemantics: true,
-      errorBuilder: (_, _, _) => const ColoredBox(
-        color: Color(0xFFE8ECDF),
-        child: Center(
+    final image = ColoredBox(
+      color: const Color(0xFFE8ECDF),
+      child: Image.asset(
+        product.imageAsset,
+        width: double.infinity,
+        height: double.infinity,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => const Center(
           child: Icon(Icons.image_not_supported_outlined, color: muted),
         ),
       ),

@@ -19,6 +19,11 @@ void main() {
   const captureScreens = bool.fromEnvironment('CAPTURE_SCREENS');
   Future<void> capture(WidgetTester tester, String name) async {
     if (!captureScreens) return;
+    final images = find.byType(Image).evaluate().toList();
+    await Future.wait([
+      for (final element in images)
+        precacheImage((element.widget as Image).image, element),
+    ]);
     await tester.pumpAndSettle();
     await binding.takeScreenshot(name);
   }
