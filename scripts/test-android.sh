@@ -11,8 +11,13 @@ trap log EXIT
 adb -s "$serial" logcat -c
 adb -s "$serial" shell cmd connectivity airplane-mode enable
 adb -s "$serial" shell svc wifi disable
-adb -s "$serial" shell svc data disable
 [[ $(adb -s "$serial" shell settings get global airplane_mode_on | tr -d '\r') == 1 ]]
+for attempt in {1..15}; do
+  wifi=$(adb -s "$serial" shell settings get global wifi_on | tr -d '\r')
+  [[ $wifi == 0 ]] && break
+  sleep 1
+done
+[[ $wifi == 0 ]]
 
 release=build/app/outputs/flutter-apk/app-release.apk
 if [[ -f $release ]]; then
