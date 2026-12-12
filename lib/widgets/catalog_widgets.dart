@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../models/category.dart';
@@ -54,15 +55,22 @@ class Brand extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       DecoratedBox(
-        decoration: BoxDecoration(color: ink, borderRadius: BorderRadius.circular(9)),
-        child: const SizedBox.square(dimension: 32, child: CustomPaint(painter: _NovaMark())),
+        decoration: BoxDecoration(
+          color: ink,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: const SizedBox.square(
+          dimension: 32,
+          child: CustomPaint(painter: _NovaMark()),
+        ),
       ),
       const SizedBox(width: 10),
       Flexible(
         child: Text(
           'NovaStore',
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 24, letterSpacing: -.9),
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontSize: 24, letterSpacing: -.9),
         ),
       ),
     ],
@@ -78,8 +86,18 @@ class _NovaMark extends CustomPainter {
     const inset = 7.0;
     final mark = Path()
       ..moveTo(center.dx, inset)
-      ..quadraticBezierTo(center.dx + 2, center.dy - 2, size.width - inset, center.dy)
-      ..quadraticBezierTo(center.dx + 2, center.dy + 2, center.dx, size.height - inset)
+      ..quadraticBezierTo(
+        center.dx + 2,
+        center.dy - 2,
+        size.width - inset,
+        center.dy,
+      )
+      ..quadraticBezierTo(
+        center.dx + 2,
+        center.dy + 2,
+        center.dx,
+        size.height - inset,
+      )
       ..quadraticBezierTo(center.dx - 2, center.dy + 2, inset, center.dy)
       ..quadraticBezierTo(center.dx - 2, center.dy - 2, center.dx, inset)
       ..close();
@@ -106,7 +124,9 @@ class ProductImage extends StatelessWidget {
       excludeFromSemantics: true,
       errorBuilder: (_, _, _) => const ColoredBox(
         color: Color(0xFFE8ECDF),
-        child: Center(child: Icon(Icons.image_not_supported_outlined, color: muted)),
+        child: Center(
+          child: Icon(Icons.image_not_supported_outlined, color: muted),
+        ),
       ),
     );
     final prefix = heroPrefix;
@@ -123,7 +143,10 @@ class PriceText extends StatelessWidget {
   final TextStyle? style;
 
   @override
-  Widget build(BuildContext context) => Text(formatTry(kurus), style: style ?? Theme.of(context).textTheme.titleMedium);
+  Widget build(BuildContext context) => Text(
+    formatTry(kurus),
+    style: style ?? Theme.of(context).textTheme.titleMedium,
+  );
 }
 
 class StockIndicator extends StatelessWidget {
@@ -138,20 +161,35 @@ class StockIndicator extends StatelessWidget {
     final icon = stock == 0
         ? Icons.remove_circle_outline
         : (stock <= 8 ? Icons.timelapse_rounded : Icons.check_circle_outline);
-    final label = stock == 0 ? 'Tükendi' : (detailed ? 'Stokta $stock adet' : (stock <= 8 ? 'Son $stock adet' : 'Stokta'));
+    final label = stock == 0
+        ? 'Tükendi'
+        : (detailed
+              ? 'Stokta $stock adet'
+              : (stock <= 8 ? 'Son $stock adet' : 'Stokta'));
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, color: color, size: 14),
         const SizedBox(width: 4),
-        Flexible(child: Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color))),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(color: color),
+          ),
+        ),
       ],
     );
   }
 }
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product, required this.heroPrefix, required this.onTap});
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.heroPrefix,
+    required this.onTap,
+  });
 
   final Product product;
   final String heroPrefix;
@@ -163,7 +201,10 @@ class ProductCard extends StatelessWidget {
     elevation: 0,
     color: Colors.white,
     clipBehavior: Clip.antiAlias,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17), side: const BorderSide(color: line)),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(17),
+      side: const BorderSide(color: line),
+    ),
     child: InkWell(
       key: ValueKey('product-${product.id}'),
       onTap: onTap,
@@ -171,15 +212,25 @@ class ProductCard extends StatelessWidget {
         builder: (context, constraints) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AspectRatio(aspectRatio: 1.2, child: ProductImage(product: product, heroPrefix: heroPrefix)),
+            AspectRatio(
+              aspectRatio: 1.2,
+              child: ProductImage(product: product, heroPrefix: heroPrefix),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(11, 8, 9, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.categoryName, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: muted)),
+                  Text(
+                    product.categoryName,
+                    style: Theme.of(context).textTheme.labelMedium
+                        ?.copyWith(color: muted),
+                  ),
                   const SizedBox(height: 3),
-                  Text(product.name, style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    product.name,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 6),
                   PriceText(product.priceKurus),
                   const SizedBox(height: 5),
@@ -195,7 +246,12 @@ class ProductCard extends StatelessWidget {
 }
 
 class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.products, required this.heroPrefix, required this.onProduct});
+  const ProductGrid({
+    super.key,
+    required this.products,
+    required this.heroPrefix,
+    required this.onProduct,
+  });
 
   final List<Product> products;
   final String heroPrefix;
@@ -208,7 +264,10 @@ class ProductGrid extends StatelessWidget {
       final scaler = MediaQuery.textScalerOf(context);
       final scale = scaler.scale(16) / 16;
       final minWidth = math.max(132.0, 130 * scale);
-      final columns = math.max(1, math.min(5, ((width + 12) / (minWidth + 12)).floor()));
+      final columns = math.max(
+        1,
+        math.min(5, ((width + 12) / (minWidth + 12)).floor()),
+      );
       final cardWidth = (width - (columns - 1) * 12) / columns;
       return GridView.builder(
         key: ValueKey('grid-$heroPrefix'),
@@ -224,7 +283,11 @@ class ProductGrid extends StatelessWidget {
         itemCount: products.length,
         itemBuilder: (context, index) {
           final product = products[index];
-          return ProductCard(product: product, heroPrefix: heroPrefix, onTap: () => onProduct(product));
+          return ProductCard(
+            product: product,
+            heroPrefix: heroPrefix,
+            onTap: () => onProduct(product),
+          );
         },
       );
     },
@@ -232,7 +295,12 @@ class ProductGrid extends StatelessWidget {
 }
 
 class CategoryFilter extends StatelessWidget {
-  const CategoryFilter({super.key, required this.categories, required this.selected, required this.onSelected});
+  const CategoryFilter({
+    super.key,
+    required this.categories,
+    required this.selected,
+    required this.onSelected,
+  });
 
   final List<Category> categories;
   final String? selected;
@@ -262,7 +330,13 @@ class CategoryFilter extends StatelessWidget {
 }
 
 class SearchField extends StatelessWidget {
-  const SearchField({super.key, this.controller, this.onChanged, this.onTap, this.autofocus = false});
+  const SearchField({
+    super.key,
+    this.controller,
+    this.onChanged,
+    this.onTap,
+    this.autofocus = false,
+  });
 
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
@@ -284,7 +358,9 @@ class SearchField extends StatelessWidget {
           minimumSize: const Size.fromHeight(52),
           padding: const EdgeInsets.symmetric(horizontal: 15),
           side: const BorderSide(color: line),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
       );
     }
@@ -327,7 +403,10 @@ class SectionHeading extends StatelessWidget {
     runSpacing: 4,
     spacing: 12,
     children: [
-      Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.headlineSmall)),
+      Semantics(
+        header: true,
+        child: Text(title, style: Theme.of(context).textTheme.headlineSmall),
+      ),
       if (action case final widget?) widget,
     ],
   );
@@ -335,7 +414,11 @@ class SectionHeading extends StatelessWidget {
 
 class EmptyState extends StatelessWidget {
   const EmptyState({
-    super.key, required this.icon, required this.title, required this.message, this.action,
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    this.action,
   });
 
   final IconData icon;
@@ -353,16 +436,30 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 88, height: 88,
-              decoration: const BoxDecoration(color: leaf, shape: BoxShape.circle),
+              width: 88,
+              height: 88,
+              decoration: const BoxDecoration(
+                color: leaf,
+                shape: BoxShape.circle,
+              ),
               alignment: Alignment.center,
               child: Icon(icon, size: 37, color: ink),
             ),
             const SizedBox(height: 23),
-            Semantics(header: true, child: Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall)),
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+            ),
             const SizedBox(height: 9),
             Text(message, textAlign: TextAlign.center),
-            if (action case final widget?) ...[const SizedBox(height: 25), widget],
+            if (action case final widget?) ...[
+              const SizedBox(height: 25),
+              widget,
+            ],
           ],
         ),
       ),
@@ -372,7 +469,10 @@ class EmptyState extends StatelessWidget {
 
 class QuantitySelector extends StatelessWidget {
   const QuantitySelector({
-    super.key, required this.quantity, required this.maximum, required this.onChange,
+    super.key,
+    required this.quantity,
+    required this.maximum,
+    required this.onChange,
     required this.scope,
   });
 
@@ -383,7 +483,11 @@ class QuantitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: Colors.white, border: Border.all(color: line), borderRadius: BorderRadius.circular(30)),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      border: Border.all(color: line),
+      borderRadius: BorderRadius.circular(30),
+    ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -393,7 +497,13 @@ class QuantitySelector extends StatelessWidget {
           onPressed: quantity > 1 ? () => onChange(quantity - 1) : null,
           icon: const Icon(Icons.remove_rounded, size: 19),
         ),
-        Semantics(label: 'Adet', child: Text('$quantity', style: Theme.of(context).textTheme.titleMedium)),
+        Semantics(
+          label: 'Adet',
+          child: Text(
+            '$quantity',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
         IconButton(
           key: ValueKey('$scope-plus'),
           tooltip: 'Adedi artır',
@@ -406,7 +516,12 @@ class QuantitySelector extends StatelessWidget {
 }
 
 class PrimaryAction extends StatelessWidget {
-  const PrimaryAction({super.key, required this.label, required this.onPressed, this.icon});
+  const PrimaryAction({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+  });
 
   final String label;
   final VoidCallback? onPressed;
@@ -414,6 +529,13 @@ class PrimaryAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => icon == null
-      ? FilledButton(onPressed: onPressed, child: Text(label, textAlign: TextAlign.center))
-      : FilledButton.icon(onPressed: onPressed, icon: Icon(icon), label: Text(label, textAlign: TextAlign.center));
+      ? FilledButton(
+          onPressed: onPressed,
+          child: Text(label, textAlign: TextAlign.center),
+        )
+      : FilledButton.icon(
+          onPressed: onPressed,
+          icon: Icon(icon),
+          label: Text(label, textAlign: TextAlign.center),
+        );
 }

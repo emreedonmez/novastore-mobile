@@ -21,9 +21,9 @@ jobs:
           flutter --version
           flutter create --no-pub --no-overwrite --platforms=android,ios --org com.emreedonmez --project-name novastore_mobile --android-language java --ios-language swift .
           flutter pub get
-          dart format lib test integration_test
+          dart format lib test integration_test scripts
           mkdir -p "$RUNNER_TEMP/baseline"
-          tar -czf "$RUNNER_TEMP/baseline/flutter-baseline.tar.gz" android ios .metadata lib test integration_test pubspec.lock
+          tar -czf "$RUNNER_TEMP/baseline/flutter-baseline.tar.gz" lib test integration_test scripts/screenshot_driver.dart pubspec.lock
       - uses: actions/upload-artifact@v4
         with:
           name: flutter-baseline

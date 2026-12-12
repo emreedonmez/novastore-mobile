@@ -24,9 +24,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
+        if: runner.os == 'Linux'
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
+      - name: Install official Flutter archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "flutter-sdk.zip"
+          $sdk = Join-Path $env:RUNNER_TEMP "novastore-sdk"
+          $url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${env:FLUTTER_VERSION}-stable.zip"
+          curl.exe -fLsS --retry 3 $url -o $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Flutter download failed' }
+          $expected = '83e0f5179acbef95a2f01db609753820296834fb7b4e15907a425726fb9963b3'
+          if ((Get-FileHash $archive).Hash -ne $expected) { throw 'Flutter SHA-256 mismatch' }
+          New-Item -ItemType Directory -Force $sdk | Out-Null
+          & 'C:\Program Files\7-Zip\7z.exe' x -y $archive "-o$sdk"
+          if ($LASTEXITCODE -ne 0) { throw 'Flutter extraction failed' }
+          (Join-Path $sdk 'flutter/bin') >> $env:GITHUB_PATH
+      - run: flutter --version
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
@@ -51,17 +68,24 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
+      - run: flutter --version
       - run: flutter pub get --enforce-lockfile
       - run: flutter build apk --debug
+      - run: flutter build apk --release
       - run: |
           mkdir -p android-evidence
           cd build/app/outputs/flutter-apk
-          sha256sum app-debug.apk > ../../../../android-evidence/SHA256SUMS.txt
+          sha256sum app-debug.apk app-release.apk > ../../../../android-evidence/SHA256SUMS.txt
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$signer" verify --print-certs app-debug.apk > ../../../../android-evidence/APK-signing.txt
+          "$signer" verify --print-certs app-release.apk >> ../../../../android-evidence/APK-signing.txt
       - uses: actions/upload-artifact@v4
         with:
           name: novastore-android-debug
           path: |
             build/app/outputs/flutter-apk/app-debug.apk
+            build/app/outputs/flutter-apk/app-release.apk
+            android-evidence/APK-signing.txt
             android-evidence/SHA256SUMS.txt
           if-no-files-found: error
       - name: Enable KVM
@@ -78,7 +102,7 @@ jobs:
           profile: pixel_7
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash scripts/test-android.sh
+          script: bash scripts/test-android.sh --capture
       - name: Upload emulator logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,3 +110,10 @@ jobs:
           name: android-emulator-logs
           path: android-evidence/*.log
           if-no-files-found: ignore
+
+      - name: Upload actual Android screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: novastore-android-screenshots
+          path: android-evidence/screenshots/*.png
+          if-no-files-found: error

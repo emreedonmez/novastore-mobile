@@ -20,7 +20,9 @@ List<Product> queryProducts(
   PriceOrder order = PriceOrder.catalog,
 }) {
   final normalized = normalizeSearch(query);
-  final terms = normalized.isEmpty ? <String>[] : normalized.split(RegExp(r'\s+'));
+  final terms = normalized.isEmpty
+      ? <String>[]
+      : normalized.split(RegExp(r'\s+'));
   final result = products.where((product) {
     if (categoryId != null && product.categoryId != categoryId) return false;
     final name = normalizeSearch(product.name);

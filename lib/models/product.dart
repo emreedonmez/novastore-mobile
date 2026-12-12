@@ -24,7 +24,9 @@ class Product {
   final Map<String, String> specifications;
 
   static final _idPattern = RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$');
-  static final _assetPattern = RegExp(r'^assets/images/[a-z0-9_-]+\.(png|webp|jpg)$');
+  static final _assetPattern = RegExp(
+    r'^assets/images/[a-z0-9_-]+\.(png|webp|jpg)$',
+  );
 
   static bool isValidId(String id) => _idPattern.hasMatch(id);
 
@@ -89,7 +91,8 @@ class Product {
 
   static int _readNonNegativeInt(Map<String, Object?> json, String key) {
     final value = json[key];
-    if (value is! int || value < 0) throw FormatException('Geçersiz sayı: $key.');
+    if (value is! int || value < 0)
+      throw FormatException('Geçersiz sayı: $key.');
     return value;
   }
 }

@@ -9,7 +9,10 @@ class Category {
   factory Category.fromJson(Map<String, Object?> json) {
     final id = json['id'];
     final name = json['name'];
-    if (id is! String || !Product.isValidId(id) || name is! String || name.trim().isEmpty) {
+    if (id is! String ||
+        !Product.isValidId(id) ||
+        name is! String ||
+        name.trim().isEmpty) {
       throw const FormatException('Geçersiz kategori.');
     }
     return Category._(id, name.trim());

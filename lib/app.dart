@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'data/catalog_repository.dart';
@@ -11,7 +12,11 @@ import 'theme/nova_theme.dart';
 import 'widgets/catalog_widgets.dart';
 
 class NovaStoreApp extends StatefulWidget {
-  const NovaStoreApp({super.key, this.repository, this.navigatorObservers = const []});
+  const NovaStoreApp({
+    super.key,
+    this.repository,
+    this.navigatorObservers = const [],
+  });
 
   final CatalogRepository? repository;
   final List<NavigatorObserver> navigatorObservers;
@@ -48,7 +53,13 @@ class _NovaStoreAppState extends State<NovaStoreApp> {
       future: _catalog,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator(semanticsLabel: 'Katalog yükleniyor')));
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: 'Katalog yükleniyor',
+              ),
+            ),
+          );
         }
         final catalog = snapshot.data;
         if (snapshot.hasError || catalog == null || catalog.products.isEmpty) {
@@ -59,12 +70,17 @@ class _NovaStoreAppState extends State<NovaStoreApp> {
               child: Center(
                 child: SingleChildScrollView(
                   child: EmptyState(
-                    icon: failed ? Icons.error_outline : Icons.inventory_2_outlined,
+                    icon: failed
+                        ? Icons.error_outline
+                        : Icons.inventory_2_outlined,
                     title: failed ? 'Katalog yüklenemedi' : 'Katalog boş',
-                    message: failed ? 'Yerel katalog dosyası okunamadı.' : 'Katalogda henüz ürün bulunmuyor.',
+                    message: failed
+                        ? 'Yerel katalog dosyası okunamadı.'
+                        : 'Katalogda henüz ürün bulunmuyor.',
                     action: PrimaryAction(
                       label: 'Tekrar dene',
-                      onPressed: () => setState(() => _catalog = _repository.load()),
+                      onPressed: () =>
+                          setState(() => _catalog = _repository.load()),
                     ),
                   ),
                 ),
@@ -98,9 +114,16 @@ class _Store extends StatefulWidget {
 class _StoreState extends State<_Store> {
   final _activeRoutes = <String>{};
 
-  Future<void> _push(String name, WidgetBuilder builder, {Object? arguments}) async {
+  Future<void> _push(
+    String name,
+    WidgetBuilder builder, {
+    Object? arguments,
+  }) async {
     if (!_activeRoutes.add(name)) return;
-    final route = MaterialPageRoute<void>(settings: RouteSettings(name: name, arguments: arguments), builder: builder);
+    final route = MaterialPageRoute<void>(
+      settings: RouteSettings(name: name, arguments: arguments),
+      builder: builder,
+    );
     try {
       await Navigator.of(context).push(route);
       await route.completed;
@@ -114,35 +137,58 @@ class _StoreState extends State<_Store> {
       Navigator.of(context).popUntil(ModalRoute.withName('/catalog'));
       return;
     }
-    _push('/catalog', (_) => CatalogScreen(
-      catalog: widget.catalog,
-      cart: widget.cart,
-      initialCategory: categoryId,
-      focusSearch: search,
-      openCart: _cart,
-      openProduct: (product) => _detail(product, 'catalog'),
-    ));
+    _push(
+      '/catalog',
+      (_) => CatalogScreen(
+        catalog: widget.catalog,
+        cart: widget.cart,
+        initialCategory: categoryId,
+        focusSearch: search,
+        openCart: _cart,
+        openProduct: (product) => _detail(product, 'catalog'),
+      ),
+    );
   }
 
   void _cart() {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    _push('/cart', (_) => CartScreen(cart: widget.cart, openCatalog: () {
-      if (!_activeRoutes.contains('/catalog')) Navigator.of(context).popUntil((route) => route.isFirst);
-      _catalog();
-    }));
+    _push(
+      '/cart',
+      (_) => CartScreen(
+        cart: widget.cart,
+        openCatalog: () {
+          if (!_activeRoutes.contains('/catalog'))
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          _catalog();
+        },
+      ),
+    );
   }
 
   void _detail(Product product, String heroPrefix) {
     _push('/product', (context) {
       final args = ModalRoute.of(context)?.settings.arguments;
-      final found = args is _DetailArgs ? widget.catalog.byId[args.productId] : null;
+      final found = args is _DetailArgs
+          ? widget.catalog.byId[args.productId]
+          : null;
       if (found == null || args is! _DetailArgs) {
         return Scaffold(
           appBar: AppBar(title: const Text('Ürün detayı')),
-          body: const SafeArea(child: EmptyState(icon: Icons.inventory_2_outlined, title: 'Ürün bulunamadı', message: 'Kataloğa dönüp bir ürün seç.')),
+          body: const SafeArea(
+            child: EmptyState(
+              icon: Icons.inventory_2_outlined,
+              title: 'Ürün bulunamadı',
+              message: 'Kataloğa dönüp bir ürün seç.',
+            ),
+          ),
         );
       }
-      return ProductDetailScreen(product: found, cart: widget.cart, openCart: _cart, heroPrefix: args.heroPrefix);
+      return ProductDetailScreen(
+        product: found,
+        cart: widget.cart,
+        openCart: _cart,
+        heroPrefix: args.heroPrefix,
+      );
     }, arguments: _DetailArgs(product.id, heroPrefix));
   }
 

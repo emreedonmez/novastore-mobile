@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../data/catalog_repository.dart';
@@ -9,8 +11,12 @@ import '../widgets/catalog_widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
-    super.key, required this.catalog, required this.cart, required this.openCatalog,
-    required this.openProduct, required this.openCart,
+    super.key,
+    required this.catalog,
+    required this.cart,
+    required this.openCatalog,
+    required this.openProduct,
+    required this.openCart,
   });
 
   final Catalog catalog;
@@ -21,11 +27,16 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final featured = catalog.products.where((product) => product.featured).toList();
+    final featured = catalog.products
+        .where((product) => product.featured)
+        .toList();
     return Scaffold(
       appBar: AppBar(
         title: const Brand(),
-        actions: [CartBadge(cart: cart, onPressed: openCart), const SizedBox(width: 11)],
+        actions: [
+          CartBadge(cart: cart, onPressed: openCart),
+          const SizedBox(width: 11),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -43,10 +54,13 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 Padding(
                   padding: pagePadding,
-                  child: _CollectionBanner(onTap: () => openCatalog()),
+                  child: _CollectionBanner(onTap: openCatalog),
                 ),
                 const SizedBox(height: 20),
-                const Padding(padding: pagePadding, child: SectionHeading('Kategoriler')),
+                const Padding(
+                  padding: pagePadding,
+                  child: SectionHeading('Kategoriler'),
+                ),
                 const SizedBox(height: 8),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -72,14 +86,18 @@ class HomeScreen extends StatelessWidget {
                     'Öne çıkanlar',
                     action: TextButton(
                       key: const ValueKey('view-all'),
-                      onPressed: () => openCatalog(),
+                      onPressed: openCatalog,
                       child: const Text('Tümünü gör'),
                     ),
                   ),
                 ),
                 Padding(
                   padding: pagePadding,
-                  child: ProductGrid(products: featured, heroPrefix: 'home', onProduct: openProduct),
+                  child: ProductGrid(
+                    products: featured,
+                    heroPrefix: 'home',
+                    onProduct: openProduct,
+                  ),
                 ),
               ],
             ),
@@ -99,7 +117,9 @@ class _CollectionBanner extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final largeText = MediaQuery.textScalerOf(context).scale(16) > 20;
-      final textWidth = largeText ? constraints.maxWidth - 36 : math.max(155.0, constraints.maxWidth * .55);
+      final textWidth = largeText
+          ? constraints.maxWidth - 36
+          : math.max(155.0, constraints.maxWidth * .55);
       return ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Stack(
@@ -108,8 +128,12 @@ class _CollectionBanner extends StatelessWidget {
             Positioned.fill(
               child: ColoredBox(
                 color: const Color(0xFFDCE6CA),
-                child: Image.asset('assets/images/collection.webp', fit: BoxFit.cover, excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink()),
+                child: Image.asset(
+                  'assets/images/collection.webp',
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
             ),
             Positioned.fill(
@@ -118,7 +142,11 @@ class _CollectionBanner extends StatelessWidget {
                   gradient: LinearGradient(
                     colors: largeText
                         ? [const Color(0xFFF0F3E8), const Color(0xDDE8EFDB)]
-                        : [const Color(0xFFE5ECD8), const Color(0xABE5ECD8), const Color(0x00E5ECD8)],
+                        : [
+                            const Color(0xFFE5ECD8),
+                            const Color(0xABE5ECD8),
+                            const Color(0x00E5ECD8),
+                          ],
                     stops: largeText ? null : const [0.0, .43, .68],
                   ),
                 ),
@@ -138,14 +166,19 @@ class _CollectionBanner extends StatelessWidget {
                         header: true,
                         child: Text(
                           'Günlük hayatın\nözenli seçkisi',
-                          style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: constraints.maxWidth < 300 ? 25 : 29),
+                          style: Theme.of(context).textTheme.displaySmall
+                              ?.copyWith(
+                                fontSize: constraints.maxWidth < 300 ? 25 : 29,
+                              ),
                         ),
                       ),
                       const SizedBox(height: 8),
                       FilledButton(
                         key: const ValueKey('collection'),
                         onPressed: onTap,
-                        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 14)),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                        ),
                         child: const Text('Keşfet'),
                       ),
                     ],
@@ -161,7 +194,12 @@ class _CollectionBanner extends StatelessWidget {
 }
 
 class _CategoryShortcut extends StatelessWidget {
-  const _CategoryShortcut({super.key, required this.name, required this.icon, required this.onTap});
+  const _CategoryShortcut({
+    super.key,
+    required this.name,
+    required this.icon,
+    required this.onTap,
+  });
 
   final String name;
   final IconData icon;
@@ -169,8 +207,12 @@ class _CategoryShortcut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = Theme.of(context).textTheme.labelMedium?.copyWith(color: ink, fontWeight: FontWeight.w600);
-    final width = math.max(65.0, MediaQuery.textScalerOf(context).scale(12) * 5.35);
+    final labelStyle = Theme.of(context).textTheme.labelMedium
+        ?.copyWith(color: ink, fontWeight: FontWeight.w600);
+    final width = math.max(
+      65.0,
+      MediaQuery.textScalerOf(context).scale(12) * 5.35,
+    );
     return SizedBox(
       width: width,
       child: Material(
@@ -184,8 +226,12 @@ class _CategoryShortcut extends StatelessWidget {
             child: Column(
               children: [
                 Container(
-                  width: 44, height: 44,
-                  decoration: BoxDecoration(color: const Color(0xFFEFF1E7), borderRadius: BorderRadius.circular(15)),
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEFF1E7),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
                   child: Icon(icon, size: 23, color: ink),
                 ),
                 const SizedBox(height: 6),

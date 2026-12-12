@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
@@ -7,7 +8,11 @@ import '../widgets/catalog_widgets.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({
-    super.key, required this.product, required this.cart, required this.openCart, required this.heroPrefix,
+    super.key,
+    required this.product,
+    required this.cart,
+    required this.openCart,
+    required this.heroPrefix,
   });
 
   final Product product;
@@ -29,8 +34,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(added ? '$quantity adet sepete eklendi.' : 'Stok sınırı nedeniyle ürün eklenemedi.'),
-          action: added ? SnackBarAction(label: 'Sepete git', onPressed: widget.openCart) : null,
+          content: Text(
+            added
+                ? '$quantity adet sepete eklendi.'
+                : 'Stok sınırı nedeniyle ürün eklenemedi.',
+          ),
+          action: added
+              ? SnackBarAction(label: 'Sepete git', onPressed: widget.openCart)
+              : null,
         ),
       );
   }
@@ -39,11 +50,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final product = widget.product;
     final text = Theme.of(context).textTheme;
-    final compact = MediaQuery.sizeOf(context).height < 500 || MediaQuery.textScalerOf(context).scale(16) > 23;
+    final compact =
+        MediaQuery.sizeOf(context).height < 500 ||
+        MediaQuery.textScalerOf(context).scale(16) > 23;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Ürün detayı'),
-        actions: [CartBadge(cart: widget.cart, onPressed: widget.openCart), const SizedBox(width: 11)],
+        actions: [
+          CartBadge(cart: widget.cart, onPressed: widget.openCart),
+          const SizedBox(width: 11),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -58,16 +74,28 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: AspectRatio(
-                    aspectRatio: MediaQuery.sizeOf(context).height < 660 ? 1.55 : 1.18,
-                    child: ProductImage(product: product, heroPrefix: widget.heroPrefix),
+                    aspectRatio: MediaQuery.sizeOf(context).height < 660
+                        ? 1.55
+                        : 1.18,
+                    child: ProductImage(
+                      product: product,
+                      heroPrefix: widget.heroPrefix,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(product.categoryName, style: text.labelLarge?.copyWith(color: muted)),
+                Text(
+                  product.categoryName,
+                  style: text.labelLarge?.copyWith(color: muted),
+                ),
                 const SizedBox(height: 4),
                 Semantics(
                   header: true,
-                  child: Text(product.name, key: const ValueKey('detail-name'), style: text.displaySmall),
+                  child: Text(
+                    product.name,
+                    key: const ValueKey('detail-name'),
+                    style: text.displaySmall,
+                  ),
                 ),
                 const SizedBox(height: 9),
                 Wrap(
@@ -80,12 +108,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Text(product.description, style: text.bodyMedium?.copyWith(fontSize: 15)),
+                Text(
+                  product.description,
+                  style: text.bodyMedium?.copyWith(fontSize: 15),
+                ),
                 if (product.specifications.isNotEmpty) ...[
                   const SizedBox(height: 18),
                   const Divider(),
                   const SizedBox(height: 12),
-                  Semantics(header: true, child: Text('Ürün bilgileri', style: text.titleMedium)),
+                  Semantics(
+                    header: true,
+                    child: Text('Ürün bilgileri', style: text.titleMedium),
+                  ),
                   const SizedBox(height: 7),
                   for (final entry in product.specifications.entries)
                     Padding(
@@ -94,7 +128,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         children: [
                           Expanded(child: Text(entry.key)),
                           const SizedBox(width: 10),
-                          Expanded(child: Text(entry.value, textAlign: TextAlign.end, style: text.bodyMedium?.copyWith(color: ink))),
+                          Expanded(
+                            child: Text(
+                              entry.value,
+                              textAlign: TextAlign.end,
+                              style: text.bodyMedium?.copyWith(color: ink),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -105,17 +145,25 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: compact ? null : Material(
-        color: canvas,
-        child: SafeArea(
-          top: false,
-          minimum: const EdgeInsets.only(bottom: 8),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 9, 20, 4),
-            child: Center(heightFactor: 1, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 620), child: _actions())),
-          ),
-        ),
-      ),
+      bottomNavigationBar: compact
+          ? null
+          : Material(
+              color: canvas,
+              child: SafeArea(
+                top: false,
+                minimum: const EdgeInsets.only(bottom: 8),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 9, 20, 4),
+                  child: Center(
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 620),
+                      child: _actions(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
     );
   }
 
@@ -128,7 +176,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           width: double.infinity,
           child: PrimaryAction(
             key: const ValueKey('add-to-cart'),
-            label: widget.product.stock == 0 ? 'Stokta yok' : 'Sepetteki adet stok sınırında',
+            label: widget.product.stock == 0
+                ? 'Stokta yok'
+                : 'Sepetteki adet stok sınırında',
             onPressed: null,
             icon: Icons.shopping_bag_outlined,
           ),
@@ -136,7 +186,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       }
       final quantity = _quantity.clamp(1, remaining);
       final selector = QuantitySelector(
-        quantity: quantity, maximum: remaining,
+        quantity: quantity,
+        maximum: remaining,
         onChange: (value) => setState(() => _quantity = value),
         scope: 'detail',
       );
@@ -152,10 +203,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           if (constraints.maxWidth < 293 * scale) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [Align(alignment: AlignmentDirectional.centerStart, child: selector), const SizedBox(height: 9), action],
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: selector,
+                ),
+                const SizedBox(height: 9),
+                action,
+              ],
             );
           }
-          return Row(children: [selector, const SizedBox(width: 12), Expanded(child: action)]);
+          return Row(
+            children: [
+              selector,
+              const SizedBox(width: 12),
+              Expanded(child: action),
+            ],
+          );
         },
       );
     },

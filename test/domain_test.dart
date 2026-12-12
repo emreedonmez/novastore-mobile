@@ -14,27 +14,58 @@ void main() {
   late Catalog catalog;
   setUpAll(() async => catalog = await CatalogRepository().load());
 
-  test('bundled JSON has the assigned catalog, prices and image files', () async {
-    expect(catalog.categories.map((category) => category.name),
-      ['Elektronik', 'Giyim', 'Kitap', 'Kozmetik', 'Ev ve Yaşam']);
-    expect(catalog.products.length, 12);
-    expect(catalog.byId.values.map((product) => (product.priceKurus, product.stock)), [
-      (124990, 12), (69990, 45), (189990, 8), (34990, 65),
-      (84990, 16), (54990, 20), (42990, 18), (27990, 32),
-      (49990, 0), (74990, 7), (59990, 19), (32990, 55),
-    ]);
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    expect(manifest.listAssets(), containsAll(catalog.products.map((product) => product.imageAsset)));
-  });
+  test(
+    'bundled JSON has the assigned catalog, prices and image files',
+    () async {
+      expect(catalog.categories.map((category) => category.name), [
+        'Elektronik',
+        'Giyim',
+        'Kitap',
+        'Kozmetik',
+        'Ev ve Yaşam',
+      ]);
+      expect(catalog.products.length, 12);
+      expect(
+        catalog.byId.values.map(
+          (product) => (product.priceKurus, product.stock),
+        ),
+        [
+          (124990, 12),
+          (69990, 45),
+          (189990, 8),
+          (34990, 65),
+          (84990, 16),
+          (54990, 20),
+          (42990, 18),
+          (27990, 32),
+          (49990, 0),
+          (74990, 7),
+          (59990, 19),
+          (32990, 55),
+        ],
+      );
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      expect(
+        manifest.listAssets(),
+        containsAll(catalog.products.map((product) => product.imageAsset)),
+      );
+    },
+  );
 
-  test('product JSON round-trips and stores an immutable specifications map', () {
-    final original = catalog.products.first.toJson();
-    final product = Product.fromJson(original);
-    expect(product.toJson(), original);
-    expect(() => product.specifications['Renk'] = 'Krem', throwsUnsupportedError);
-    final minimal = {...original}..remove('specifications');
-    expect(Product.fromJson(minimal).toJson(), minimal);
-  });
+  test(
+    'product JSON round-trips and stores an immutable specifications map',
+    () {
+      final original = catalog.products.first.toJson();
+      final product = Product.fromJson(original);
+      expect(product.toJson(), original);
+      expect(
+        () => product.specifications['Renk'] = 'Krem',
+        throwsUnsupportedError,
+      );
+      final minimal = {...original}..remove('specifications');
+      expect(Product.fromJson(minimal).toJson(), minimal);
+    },
+  );
 
   test('rejects missing, incorrect or unsafe product properties', () {
     final original = catalog.products.first.toJson();
@@ -50,57 +81,136 @@ void main() {
       'featured': 'true',
       'specifications': ['Renk'],
     }.entries) {
-      expect(() => Product.fromJson({...original, entry.key: entry.value}), throwsFormatException, reason: entry.key);
+      expect(
+        () => Product.fromJson({...original, entry.key: entry.value}),
+        throwsFormatException,
+        reason: entry.key,
+      );
     }
-    expect(() => Product.fromJson({...original, 'specifications': {'Renk': 2}}), throwsFormatException);
-    expect(() => Product.fromJson({...original, 'specifications': {' ': 'Krem'}}), throwsFormatException);
+    expect(
+      () => Product.fromJson({
+        ...original,
+        'specifications': {'Renk': 2},
+      }),
+      throwsFormatException,
+    );
+    expect(
+      () => Product.fromJson({
+        ...original,
+        'specifications': {' ': 'Krem'},
+      }),
+      throwsFormatException,
+    );
   });
 
   test('repository rejects malformed input, duplicates and incorrect category references', () {
     final product = catalog.products.first.toJson();
     final category = {'id': 'elektronik', 'name': 'Elektronik'};
-    final source = {'categories': [category], 'products': [product]};
+    final source = {
+      'categories': [category],
+      'products': [product],
+    };
     for (final invalid in [
-      '{', '{}',
-      jsonEncode({...source, 'categories': [category, category]}),
-      jsonEncode({...source, 'categories': [4]}),
-      jsonEncode({...source, 'categories': [{'id': 'invalid id', 'name': 'x'}]}),
-      jsonEncode({...source, 'products': [4]}),
-      jsonEncode({...source, 'products': [product, product]}),
-      jsonEncode({...source, 'products': [{...product, 'categoryId': 'missing'}]}),
-      jsonEncode({...source, 'products': [{...product, 'categoryName': 'Giyim'}]}),
+      '{',
+      '{}',
+      jsonEncode({
+        ...source,
+        'categories': [category, category],
+      }),
+      jsonEncode({
+        ...source,
+        'categories': [4],
+      }),
+      jsonEncode({
+        ...source,
+        'categories': [
+          {'id': 'invalid id', 'name': 'x'},
+        ],
+      }),
+      jsonEncode({
+        ...source,
+        'products': [4],
+      }),
+      jsonEncode({
+        ...source,
+        'products': [product, product],
+      }),
+      jsonEncode({
+        ...source,
+        'products': [
+          {...product, 'categoryId': 'missing'},
+        ],
+      }),
+      jsonEncode({
+        ...source,
+        'products': [
+          {...product, 'categoryName': 'Giyim'},
+        ],
+      }),
     ]) {
-      expect(() => CatalogRepository.parse(invalid), throwsFormatException, reason: invalid);
+      expect(
+        () => CatalogRepository.parse(invalid),
+        throwsFormatException,
+        reason: invalid,
+      );
     }
-    expect(CatalogRepository.parse('{"categories":[],"products":[]}').products, isEmpty);
+    expect(
+      CatalogRepository.parse('{"categories":[],"products":[]}').products,
+      isEmpty,
+    );
   });
 
   test('search is forgiving of Turkish case, accents and word order', () {
     expect(normalizeSearch('  İIıi ĞÜŞÖÇ  '), 'iiii gusoc');
-    expect(queryProducts(catalog.products, query: 'tasarimi   ALGORİTMA').single.id, 'algoritma-tasarimi');
-    expect(queryProducts(catalog.products, query: 'gunes kremi').single.stock, 0);
+    expect(
+      queryProducts(catalog.products, query: 'tasarimi   ALGORİTMA').single.id,
+      'algoritma-tasarimi',
+    );
+    expect(
+      queryProducts(catalog.products, query: 'gunes kremi').single.stock,
+      0,
+    );
     expect(queryProducts(catalog.products, query: 'bulunmaz'), isEmpty);
-    expect(queryProducts(catalog.products, categoryId: 'giyim', query: 'tişört').single.id, 'basic-tisort');
-    expect(queryProducts(catalog.products, categoryId: 'kitap', query: 'tişört'), isEmpty);
+    expect(
+      queryProducts(
+        catalog.products,
+        categoryId: 'giyim',
+        query: 'tişört',
+      ).single.id,
+      'basic-tisort',
+    );
+    expect(
+      queryProducts(catalog.products, categoryId: 'kitap', query: 'tişört'),
+      isEmpty,
+    );
   });
 
   test('ascending and descending price sorts leave catalog untouched', () {
     final initial = catalog.products.map((p) => p.id).toList();
-    final ascending = queryProducts(catalog.products, order: PriceOrder.ascending);
-    final descending = queryProducts(catalog.products, order: PriceOrder.descending);
+    final ascending = queryProducts(
+      catalog.products,
+      order: PriceOrder.ascending,
+    );
+    final descending = queryProducts(
+      catalog.products,
+      order: PriceOrder.descending,
+    );
     expect(ascending.first.priceKurus, 27990);
     expect(ascending.last.priceKurus, 189990);
     expect(descending.map((p) => p.id), ascending.reversed.map((p) => p.id));
     expect(catalog.products.map((p) => p.id), initial);
   });
 
-  test('TRY formatting uses decimal and grouping separators and exact kuruş', () {
-    expect(formatTry(0), '₺0,00');
-    expect(formatTry(9), '₺0,09');
-    expect(formatTry(100000100), '₺1.000.001,00');
-    expect(formatTry(124990), '₺1.249,90');
-    expect(formatTry(-10100), '−₺101,00');
-  });
+  test(
+    'TRY formatting uses decimal and grouping separators and exact kuruş',
+    () {
+      expect(formatTry(0), '₺0,00');
+      expect(formatTry(9), '₺0,09');
+      expect(formatTry(100000100), '₺1.000.001,00');
+      expect(formatTry(124990), '₺1.249,90');
+      expect(formatTry(-10100), '−₺101,00');
+    },
+  );
 
   group('cart', () {
     late CartController cart;
@@ -138,19 +248,22 @@ void main() {
       expect(notifications, 1);
     });
 
-    test('quantity stops at one, removal is explicit and clearing resets totals', () {
-      cart.add(headphones, 2);
-      expect(cart.setQuantity(headphones.id, 1), isTrue);
-      expect(cart.setQuantity(headphones.id, 0), isFalse);
-      expect(cart.itemCount, 1);
-      cart.remove('unknown');
-      cart.remove(headphones.id);
-      expect(cart.items, isEmpty);
-      cart.add(headphones, 1);
-      cart.clear();
-      cart.clear();
-      expect(cart.totalKurus, 0);
-      expect(cart.itemCount, 0);
-    });
+    test(
+      'quantity stops at one, removal is explicit and clearing resets totals',
+      () {
+        cart.add(headphones, 2);
+        expect(cart.setQuantity(headphones.id, 1), isTrue);
+        expect(cart.setQuantity(headphones.id, 0), isFalse);
+        expect(cart.itemCount, 1);
+        cart.remove('unknown');
+        cart.remove(headphones.id);
+        expect(cart.items, isEmpty);
+        cart.add(headphones, 1);
+        cart.clear();
+        cart.clear();
+        expect(cart.totalKurus, 0);
+        expect(cart.itemCount, 0);
+      },
+    );
   });
 }

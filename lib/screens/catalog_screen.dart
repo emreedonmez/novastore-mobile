@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../data/catalog_repository.dart';
@@ -9,8 +10,13 @@ import '../widgets/catalog_widgets.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({
-    super.key, required this.catalog, required this.cart, required this.openCart,
-    required this.openProduct, this.initialCategory, this.focusSearch = false,
+    super.key,
+    required this.catalog,
+    required this.cart,
+    required this.openCart,
+    required this.openProduct,
+    this.initialCategory,
+    this.focusSearch = false,
   });
 
   final Catalog catalog;
@@ -49,12 +55,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final products = queryProducts(widget.catalog.products, query: _search.text, categoryId: _category, order: _order);
-    final hasFilters = _search.text.isNotEmpty || _category != null || _order != PriceOrder.catalog;
+    final products = queryProducts(
+      widget.catalog.products,
+      query: _search.text,
+      categoryId: _category,
+      order: _order,
+    );
+    final hasFilters =
+        _search.text.isNotEmpty ||
+        _category != null ||
+        _order != PriceOrder.catalog;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Katalog'),
-        actions: [CartBadge(cart: widget.cart, onPressed: widget.openCart), const SizedBox(width: 11)],
+        actions: [
+          CartBadge(cart: widget.cart, onPressed: widget.openCart),
+          const SizedBox(width: 11),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -68,7 +85,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
               children: [
                 Padding(
                   padding: pagePadding,
-                  child: SearchField(controller: _search, onChanged: (_) => setState(() {}), autofocus: widget.focusSearch),
+                  child: SearchField(
+                    controller: _search,
+                    onChanged: (_) => setState(() {}),
+                    autofocus: widget.focusSearch,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 CategoryFilter(
@@ -86,8 +107,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     children: [
                       Semantics(
                         liveRegion: true,
-                        child: Text('${products.length} ürün', key: const ValueKey('result-count'),
-                          style: Theme.of(context).textTheme.titleMedium),
+                        child: Text(
+                          '${products.length} ürün',
+                          key: const ValueKey('result-count'),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       ),
                       PopupMenuButton<PriceOrder>(
                         key: const ValueKey('sort-products'),
@@ -95,17 +119,35 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         onSelected: (order) => setState(() => _order = order),
                         itemBuilder: (context) => [
                           for (final order in PriceOrder.values)
-                            CheckedPopupMenuItem(value: order, checked: order == _order, child: Text(_sortLabel(order))),
+                            CheckedPopupMenuItem(
+                              value: order,
+                              checked: order == _order,
+                              child: Text(_sortLabel(order)),
+                            ),
                         ],
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 13,
+                            horizontal: 8,
+                          ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.swap_vert_rounded, size: 19, color: muted),
+                              const Icon(
+                                Icons.swap_vert_rounded,
+                                size: 19,
+                                color: muted,
+                              ),
                               const SizedBox(width: 5),
-                              Text(_order == PriceOrder.catalog ? 'Sırala' : _sortLabel(_order),
-                                style: const TextStyle(color: ink, fontWeight: FontWeight.w600)),
+                              Text(
+                                _order == PriceOrder.catalog
+                                    ? 'Sırala'
+                                    : _sortLabel(_order),
+                                style: const TextStyle(
+                                  color: ink,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -116,22 +158,37 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 if (hasFilters && products.isNotEmpty)
                   Padding(
                     padding: pagePadding,
-                    child: Align(alignment: AlignmentDirectional.centerStart, child: TextButton(onPressed: _clear, child: const Text('Filtreleri temizle'))),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        onPressed: _clear,
+                        child: const Text('Filtreleri temizle'),
+                      ),
+                    ),
                   ),
                 if (products.isEmpty)
                   EmptyState(
                     icon: Icons.search_off_rounded,
                     title: 'Sonuç bulunamadı',
                     message: 'Başka bir ürün adı dene veya filtreleri temizle.',
-                    action: hasFilters ? PrimaryAction(label: 'Filtreleri temizle', onPressed: _clear) : null,
+                    action: hasFilters
+                        ? PrimaryAction(
+                            label: 'Filtreleri temizle',
+                            onPressed: _clear,
+                          )
+                        : null,
                   )
                 else
                   Padding(
                     padding: pagePadding,
-                    child: ProductGrid(products: products, heroPrefix: 'catalog', onProduct: (product) {
-                      FocusScope.of(context).unfocus();
-                      widget.openProduct(product);
-                    }),
+                    child: ProductGrid(
+                      products: products,
+                      heroPrefix: 'catalog',
+                      onProduct: (product) {
+                        FocusScope.of(context).unfocus();
+                        widget.openProduct(product);
+                      },
+                    ),
                   ),
               ],
             ),

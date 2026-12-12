@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../models/cart_item.dart';
@@ -26,7 +27,8 @@ class CartScreen extends StatelessWidget {
     final confirmed = await _confirm(
       context,
       title: 'Demo sipariş özeti',
-      message: '${cart.itemCount} adet · ${formatTry(cart.totalKurus)}\nBu bir simülasyondur. Ödeme alınmaz.',
+      message:
+          '${cart.itemCount} adet · ${formatTry(cart.totalKurus)}\nBu bir simülasyondur. Ödeme alınmaz.',
       action: 'Demo siparişi onayla',
     );
     if (!confirmed || !context.mounted) return;
@@ -36,18 +38,30 @@ class CartScreen extends StatelessWidget {
       ..showSnackBar(const SnackBar(content: Text('Demo sipariş tamamlandı.')));
   }
 
-  Future<bool> _confirm(BuildContext context, {required String title, required String message, required String action}) async {
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String message,
+    required String action,
+  }) async {
     return await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(message),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(action)),
-        ],
-      ),
-    ) ?? false;
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(title),
+            content: Text(message),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Vazgeç'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(action),
+              ),
+            ],
+          ),
+        ) ??
+        false;
   }
 
   @override
@@ -56,7 +70,9 @@ class CartScreen extends StatelessWidget {
     builder: (context, _) {
       final items = cart.items;
       final text = Theme.of(context).textTheme;
-      final tall = MediaQuery.sizeOf(context).height >= 500 && MediaQuery.textScalerOf(context).scale(16) <= 23;
+      final tall =
+          MediaQuery.sizeOf(context).height >= 500 &&
+          MediaQuery.textScalerOf(context).scale(16) <= 23;
       return Scaffold(
         appBar: AppBar(title: const Text('Sepetim')),
         body: SafeArea(
@@ -72,7 +88,10 @@ class CartScreen extends StatelessWidget {
                         icon: Icons.shopping_bag_outlined,
                         title: 'Sepetin boş',
                         message: 'Beğendiğin ürünleri katalogdan sepete ekleyebilirsin.',
-                        action: PrimaryAction(label: 'Kataloğu keşfet', onPressed: openCatalog),
+                        action: PrimaryAction(
+                          label: 'Kataloğu keşfet',
+                          onPressed: openCatalog,
+                        ),
                       ),
                     )
                   : ListView.builder(
@@ -85,8 +104,14 @@ class CartScreen extends StatelessWidget {
                             alignment: WrapAlignment.spaceBetween,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              Text('${cart.itemCount} adet', style: text.titleMedium),
-                              TextButton(onPressed: () => _clear(context), child: const Text('Sepeti boşalt')),
+                              Text(
+                                '${cart.itemCount} adet',
+                                style: text.titleMedium,
+                              ),
+                              TextButton(
+                                onPressed: () => _clear(context),
+                                child: const Text('Sepeti boşalt'),
+                              ),
                             ],
                           );
                         }
@@ -104,7 +129,10 @@ class CartScreen extends StatelessWidget {
                   top: false,
                   child: Center(
                     heightFactor: 1,
-                    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 660), child: _summary(context)),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 660),
+                      child: _summary(context),
+                    ),
                   ),
                 ),
               )
@@ -116,24 +144,36 @@ class CartScreen extends StatelessWidget {
   Widget _summary(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Container(
-      decoration: const BoxDecoration(border: Border(top: BorderSide(color: line))),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: line)),
+      ),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
-            alignment: WrapAlignment.spaceBetween, spacing: 14, runSpacing: 5,
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 14,
+            runSpacing: 5,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text('Toplam', style: text.titleMedium),
-              PriceText(cart.totalKurus, key: const ValueKey('cart-total'), style: text.titleLarge),
+              PriceText(
+                cart.totalKurus,
+                key: const ValueKey('cart-total'),
+                style: text.titleLarge,
+              ),
             ],
           ),
           const SizedBox(height: 6),
           const Text('Demo sipariş · Ödeme alınmaz'),
           const SizedBox(height: 12),
-          PrimaryAction(label: 'Demo siparişi incele', onPressed: () => _checkout(context), icon: Icons.receipt_long_outlined),
+          PrimaryAction(
+            label: 'Demo siparişi incele',
+            onPressed: () => _checkout(context),
+            icon: Icons.receipt_long_outlined,
+          ),
         ],
       ),
     );
@@ -154,7 +194,10 @@ class _CartLine extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 0,
       color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17), side: const BorderSide(color: line)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(17),
+        side: const BorderSide(color: line),
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 12, 9, 11),
         child: Column(
@@ -164,7 +207,10 @@ class _CartLine extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               leading: SizedBox.square(
                 dimension: 61,
-                child: ClipRRect(borderRadius: BorderRadius.circular(10), child: ProductImage(product: product)),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: ProductImage(product: product),
+                ),
               ),
               title: Text(product.name, style: text.titleMedium),
               subtitle: Text('${formatTry(product.priceKurus)} / adet'),
@@ -183,8 +229,10 @@ class _CartLine extends StatelessWidget {
               runSpacing: 7,
               children: [
                 QuantitySelector(
-                  quantity: item.quantity, maximum: product.stock,
-                  onChange: (quantity) => cart.setQuantity(product.id, quantity),
+                  quantity: item.quantity,
+                  maximum: product.stock,
+                  onChange: (quantity) =>
+                      cart.setQuantity(product.id, quantity),
                   scope: 'cart-${product.id}',
                 ),
                 Semantics(
