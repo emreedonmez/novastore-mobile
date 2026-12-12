@@ -17,8 +17,8 @@ Beş sayfalık kurum yönergesinin 2–5. bölümleri Flutter ve Dart SDK, VS Co
 
 | Kaynak | Gözlem |
 | --- | --- |
-| [WantAPI banner](https://wantapi.com/assets/banner.png) | HTTP 200, PNG yanıtı. İlk istekte gövde aktarımı zaman aşımına uğradı. |
-| [WantAPI ürünleri](https://wantapi.com/products.php) | HTTP 200, 18.897 bayt JSON. |
+| [WantAPI banner](https://wantapi.com/assets/banner.png) | HTTP 200, ikinci istekte 450.685 bayt PNG alındı. İlk istekte gövde aktarımı zaman aşımına uğradı. |
+| [WantAPI ürünleri](https://wantapi.com/products.php) | HTTP 200, 18.897 bayt JSON. Örnek kayıtlar ürün adı, para birimi, görsel ve özellik alanları içeriyor. |
 | [Fake Store API](https://fakestoreapi.com/products) | HTTP 200, 10.640 bayt JSON ürün listesi. |
 | [DummyJSON](https://dummyjson.com/products) | HTTP 200, ürün dizisini ve sayfalama bilgilerini içeren JSON nesnesi. |
 
