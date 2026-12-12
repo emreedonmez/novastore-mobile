@@ -79,8 +79,12 @@ class _NovaStoreAppState extends State<NovaStoreApp> {
                         : 'Katalogda henüz ürün bulunmuyor.',
                     action: PrimaryAction(
                       label: 'Tekrar dene',
-                      onPressed: () =>
-                          setState(() => _catalog = _repository.load()),
+                      onPressed: () {
+                        final nextCatalog = _repository.load();
+                        setState(() {
+                          _catalog = nextCatalog;
+                        });
+                      },
                     ),
                   ),
                 ),

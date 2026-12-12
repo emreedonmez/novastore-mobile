@@ -39,9 +39,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ? '$quantity adet sepete eklendi.'
                 : 'Stok sınırı nedeniyle ürün eklenemedi.',
           ),
-          action: added
-              ? SnackBarAction(label: 'Sepete git', onPressed: widget.openCart)
-              : null,
         ),
       );
   }
