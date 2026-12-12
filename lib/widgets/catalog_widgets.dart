@@ -155,17 +155,18 @@ class StockIndicator extends StatelessWidget {
   final int stock;
   final bool detailed;
 
+  static String labelFor(int stock, {bool detailed = false}) {
+    if (stock == 0) return 'Tükendi';
+    if (detailed) return 'Stokta $stock adet';
+    return stock <= 8 ? 'Son $stock adet' : 'Stokta';
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = stock == 0 || stock <= 8 ? clay : muted;
     final icon = stock == 0
         ? Icons.remove_circle_outline
         : (stock <= 8 ? Icons.timelapse_rounded : Icons.check_circle_outline);
-    final label = stock == 0
-        ? 'Tükendi'
-        : (detailed
-              ? 'Stokta $stock adet'
-              : (stock <= 8 ? 'Son $stock adet' : 'Stokta'));
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -173,7 +174,7 @@ class StockIndicator extends StatelessWidget {
         const SizedBox(width: 4),
         Flexible(
           child: Text(
-            label,
+            labelFor(stock, detailed: detailed),
             style: Theme.of(context).textTheme.labelMedium
                 ?.copyWith(color: color),
           ),
@@ -217,7 +218,7 @@ class ProductCard extends StatelessWidget {
               child: ProductImage(product: product, heroPrefix: heroPrefix),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(11, 8, 9, 0),
+              padding: const EdgeInsets.fromLTRB(11, 8, 9, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -257,6 +258,40 @@ class ProductGrid extends StatelessWidget {
   final String heroPrefix;
   final ValueChanged<Product> onProduct;
 
+  double _detailsHeight(BuildContext context, double width) {
+    final text = Theme.of(context).textTheme;
+    final defaults = DefaultTextStyle.of(context).style;
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+
+    double measure(String value, TextStyle? style, double available) {
+      painter.text = TextSpan(text: value, style: defaults.merge(style));
+      painter.layout(maxWidth: available);
+      return painter.height;
+    }
+
+    final available = width - 20;
+    var maximum = 0.0;
+    for (final product in products) {
+      final stock = measure(
+        StockIndicator.labelFor(product.stock),
+        text.labelMedium,
+        available - 18,
+      );
+      final height =
+          measure(product.categoryName, text.labelMedium, available) +
+          measure(product.name, text.titleMedium, available) +
+          measure(formatTry(product.priceKurus), text.titleMedium, available) +
+          math.max(14.0, stock);
+      maximum = math.max(maximum, height);
+    }
+    painter.dispose();
+    // 34 px of padding and gaps, with room for text metric rounding.
+    return maximum.ceilToDouble() + 38;
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
@@ -278,7 +313,7 @@ class ProductGrid extends StatelessWidget {
           crossAxisCount: columns,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
-          mainAxisExtent: cardWidth / 1.2 + 35 + 94 * scale,
+          mainAxisExtent: cardWidth / 1.2 + _detailsHeight(context, cardWidth),
         ),
         itemCount: products.length,
         itemBuilder: (context, index) {

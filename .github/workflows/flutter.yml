@@ -76,9 +76,12 @@ jobs:
           mkdir -p android-evidence
           cd build/app/outputs/flutter-apk
           sha256sum app-debug.apk app-release.apk > ../../../../android-evidence/SHA256SUMS.txt
+          cat ../../../../android-evidence/SHA256SUMS.txt
+          stat --format='%n %s bytes' app-debug.apk app-release.apk
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
           "$signer" verify --print-certs app-debug.apk > ../../../../android-evidence/APK-signing.txt
           "$signer" verify --print-certs app-release.apk >> ../../../../android-evidence/APK-signing.txt
+          cat ../../../../android-evidence/APK-signing.txt
       - uses: actions/upload-artifact@v4
         with:
           name: novastore-android-debug

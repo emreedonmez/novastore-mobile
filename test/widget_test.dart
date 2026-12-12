@@ -49,6 +49,7 @@ Future<void> launch(
 
 Future<void> tap(WidgetTester tester, Finder target) async {
   await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
   await tester.tap(target);
   await tester.pumpAndSettle();
 }
@@ -205,13 +206,13 @@ void main() {
     await launch(tester);
     await tap(tester, key('collection'));
     await tap(tester, key('sort-products'));
-    await tap(tester, find.text('Artan fiyat'));
+    await tap(tester, key('sort-ascending'));
     expect(
       tester.getTopLeft(key('product-yuz-temizleme-jeli')).dy,
       lessThan(tester.getTopLeft(key('product-mekanik-klavye')).dy),
     );
     await tap(tester, key('sort-products'));
-    await tap(tester, find.text('Azalan fiyat'));
+    await tap(tester, key('sort-descending'));
     expect(
       tester.getTopLeft(key('product-mekanik-klavye')).dy,
       lessThan(tester.getTopLeft(key('product-yuz-temizleme-jeli')).dy),

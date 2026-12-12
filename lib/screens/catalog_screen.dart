@@ -120,6 +120,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         itemBuilder: (context) => [
                           for (final order in PriceOrder.values)
                             CheckedPopupMenuItem(
+                              key: ValueKey('sort-${order.name}'),
                               value: order,
                               checked: order == _order,
                               child: Text(_sortLabel(order)),

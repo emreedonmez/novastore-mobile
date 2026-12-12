@@ -13,6 +13,15 @@ adb -s "$serial" shell cmd connectivity airplane-mode enable
 adb -s "$serial" shell svc wifi disable
 adb -s "$serial" shell svc data disable
 [[ $(adb -s "$serial" shell settings get global airplane_mode_on | tr -d '\r') == 1 ]]
+
+release=build/app/outputs/flutter-apk/app-release.apk
+if [[ -f $release ]]; then
+  adb -s "$serial" install -r "$release" | tee android-evidence/release-install.log
+  adb -s "$serial" shell am start -W com.emreedonmez.novastore/.MainActivity | tee -a android-evidence/release-install.log
+  grep -q 'Status: ok' android-evidence/release-install.log
+  adb -s "$serial" shell am force-stop com.emreedonmez.novastore
+fi
+
 flutter test integration_test -d "$serial" --reporter expanded 2>&1 | tee android-evidence/integration-test.log
 
 if [[ ${1:-} == --capture ]]; then
@@ -20,6 +29,7 @@ if [[ ${1:-} == --capture ]]; then
   adb -s "$serial" shell wm density >>android-evidence/display.log
   adb -s "$serial" shell getprop ro.product.model >>android-evidence/display.log
   adb -s "$serial" shell getprop ro.build.version.sdk >>android-evidence/display.log
+  adb -s "$serial" shell settings get global airplane_mode_on >>android-evidence/display.log
   flutter drive --no-pub -d "$serial" --driver=scripts/screenshot_driver.dart \
     --target=integration_test/novastore_flow_test.dart --dart-define=CAPTURE_SCREENS=true \
     2>&1 | tee android-evidence/screenshot-capture.log

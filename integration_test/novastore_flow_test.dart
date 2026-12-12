@@ -8,6 +8,7 @@ Finder byKey(String value) => find.byKey(ValueKey(value));
 
 Future<void> tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -22,7 +23,9 @@ void main() {
     await binding.takeScreenshot(name);
   }
 
-  testWidgets('Android catalog, stock rules and shared cart flow', (tester) async {
+  testWidgets('Android catalog, stock rules and shared cart flow', (
+    tester,
+  ) async {
     app.main();
     await tester.pumpAndSettle();
     expect(find.text('NovaStore'), findsOneWidget);
@@ -65,7 +68,10 @@ void main() {
     await tap(tester, byKey('product-gunes-kremi'));
     expect(find.text('Tükendi'), findsOneWidget);
     await capture(tester, 'qa-out-of-stock');
-    final add = find.descendant(of: byKey('add-to-cart'), matching: find.byType(FilledButton));
+    final add = find.descendant(
+      of: byKey('add-to-cart'),
+      matching: find.byType(FilledButton),
+    );
     expect(tester.widget<FilledButton>(add).onPressed, isNull);
     expect(find.byTooltip('Sepetim, 0 adet'), findsOneWidget);
   });
